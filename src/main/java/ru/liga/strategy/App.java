@@ -1,9 +1,9 @@
 package ru.liga.strategy;
 
+import ru.liga.strategy.factory.PaymentFactory;
 import ru.liga.strategy.model.Good;
 import ru.liga.strategy.model.Order;
 import ru.liga.strategy.model.PaymentMethod;
-import ru.liga.strategy.service.PaymentService;
 
 import java.io.PrintStream;
 import java.math.BigDecimal;
@@ -35,6 +35,48 @@ public class App {
 
         System.out.println("Клиент " + order.getContactFio() + " при оформлении заказа выбрал способ оплаты '" + order.getPaymentMethod().getDescription() + "'");
 
-        new PaymentService().receivePayment();
+        new PaymentFactory().createPaymentService(order.getPaymentMethod()).receivePayment();
+
+        order = Order.builder()
+                .contactFio("Иванов Иван")
+                .contactPhone("+79151234567")
+                .paymentMethod(PaymentMethod.CARD)
+                .goods(List.of(
+                        Good.builder()
+                                .name("Смартфон Apple iPhone")
+                                .cost(BigDecimal.valueOf(50000))
+                                .quantity(1)
+                                .build(),
+                        Good.builder()
+                                .name("Наушники Apple AirPods")
+                                .cost(BigDecimal.valueOf(15000))
+                                .quantity(1)
+                                .build()))
+                .build();
+
+        System.out.println("Клиент " + order.getContactFio() + " при оформлении заказа выбрал способ оплаты '" + order.getPaymentMethod().getDescription() + "'");
+
+        new PaymentFactory().createPaymentService(order.getPaymentMethod()).receivePayment();
+
+        order = Order.builder()
+                .contactFio("Иванов Иван")
+                .contactPhone("+79151234567")
+                .paymentMethod(PaymentMethod.CASHLESS)
+                .goods(List.of(
+                        Good.builder()
+                                .name("Смартфон Apple iPhone")
+                                .cost(BigDecimal.valueOf(50000))
+                                .quantity(1)
+                                .build(),
+                        Good.builder()
+                                .name("Наушники Apple AirPods")
+                                .cost(BigDecimal.valueOf(15000))
+                                .quantity(1)
+                                .build()))
+                .build();
+
+        System.out.println("Клиент " + order.getContactFio() + " при оформлении заказа выбрал способ оплаты '" + order.getPaymentMethod().getDescription() + "'");
+
+        new PaymentFactory().createPaymentService(order.getPaymentMethod()).receivePayment();
     }
 }
