@@ -7,7 +7,9 @@ import lombok.RequiredArgsConstructor;
 @Getter
 public enum PaymentMethod {
 
-    CASH("наличными");
+    CASH("наличными"),
+    CASHLESS("безнал"),
+    CARD("картой");
 
     private final String description;
 }

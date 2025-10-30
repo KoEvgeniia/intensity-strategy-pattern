@@ -1,23 +1,17 @@
 package ru.liga.strategy.service;
 
-public class PaymentService {
+public abstract class PaymentService {
+    abstract protected void receiveMoney();
+    abstract protected void backToStore();
 
-    public void receivePayment() {
+    public final void receivePayment() {
         sendCourier();
-        receiveCash();
+        receiveMoney();
         backToStore();
         System.out.println("Заказ доставлен, деньги в магазине, profit!");
     }
 
     private void sendCourier() {
         System.out.println("Отправляем курьера");
-    }
-
-    private void receiveCash() {
-        System.out.println("Курьер получает деньги у клиента");
-    }
-
-    private void backToStore() {
-        System.out.println("Курьер возвращается в магазин с деньгами");
     }
 }
